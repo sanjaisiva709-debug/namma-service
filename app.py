@@ -14,9 +14,7 @@ app = Flask(__name__)
 # CONFIG
 # =====================================================
 
-BASE_DIR = os.path.dirname(
-    os.path.abspath(__file__)
-)
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 
 DB_NAME = os.path.join(
     BASE_DIR,
@@ -53,9 +51,7 @@ os.makedirs(
 
 def get_db():
 
-    conn = sqlite3.connect(
-        DB_NAME
-    )
+    conn = sqlite3.connect(DB_NAME)
 
     conn.row_factory = sqlite3.Row
 
@@ -137,10 +133,7 @@ def migrate_passwords():
 
     conn = get_db()
 
-    # -------------------------------------------------
     # CUSTOMER PASSWORDS
-    # -------------------------------------------------
-
     customers = conn.execute("""
         SELECT id, password
         FROM customers
@@ -168,10 +161,7 @@ def migrate_passwords():
                 row["id"]
             ))
 
-    # -------------------------------------------------
     # PROVIDER PASSWORDS
-    # -------------------------------------------------
-
     providers = conn.execute("""
         SELECT id, password
         FROM providers
@@ -251,10 +241,7 @@ def create_database():
         )
     """)
 
-    # -------------------------------------------------
     # PROVIDER LOCATION
-    # -------------------------------------------------
-
     add_column_if_missing(
         conn,
         "providers",
@@ -262,10 +249,7 @@ def create_database():
         "TEXT DEFAULT 'Nagercoil'"
     )
 
-    # -------------------------------------------------
     # PROVIDER PRICE
-    # -------------------------------------------------
-
     add_column_if_missing(
         conn,
         "providers",
@@ -273,10 +257,7 @@ def create_database():
         "INTEGER DEFAULT 300"
     )
 
-    # -------------------------------------------------
     # PROVIDER PHOTO
-    # -------------------------------------------------
-
     add_column_if_missing(
         conn,
         "providers",
@@ -284,10 +265,7 @@ def create_database():
         "TEXT DEFAULT ''"
     )
 
-    # -------------------------------------------------
     # VERIFIED BADGE
-    # -------------------------------------------------
-
     add_column_if_missing(
         conn,
         "providers",
@@ -325,10 +303,6 @@ def create_database():
             status TEXT NOT NULL DEFAULT 'Pending'
         )
     """)
-
-    # -------------------------------------------------
-    # BOOKING MIGRATION
-    # -------------------------------------------------
 
     add_column_if_missing(
         conn,
@@ -378,10 +352,6 @@ def create_database():
         )
     """)
 
-    # -------------------------------------------------
-    # REVIEW MIGRATION
-    # -------------------------------------------------
-
     add_column_if_missing(
         conn,
         "reviews",
@@ -404,16 +374,13 @@ def create_database():
     )
 
     # =================================================
-    # FIX EMPTY STATUS
+    # FIX EMPTY BOOKING STATUS
     # =================================================
 
     conn.execute("""
         UPDATE bookings
-
         SET status = 'Pending'
-
         WHERE status IS NULL
-
         OR TRIM(status) = ''
     """)
 
@@ -518,7 +485,6 @@ def create_database():
         SET provider_email = (
 
             SELECT email
-
             FROM providers
 
             WHERE LOWER(TRIM(providers.name))
@@ -526,7 +492,6 @@ def create_database():
         )
 
         WHERE provider_email IS NULL
-
         OR TRIM(provider_email) = ''
     """)
 
@@ -540,7 +505,6 @@ def create_database():
         SET provider_email = (
 
             SELECT email
-
             FROM providers
 
             WHERE LOWER(TRIM(providers.name))
@@ -548,31 +512,26 @@ def create_database():
         )
 
         WHERE provider_email IS NULL
-
         OR TRIM(provider_email) = ''
     """)
 
     # =================================================
-    # FIX EMPTY PHOTO
+    # FIX PHOTO
     # =================================================
 
     conn.execute("""
         UPDATE providers
-
         SET photo = ''
-
         WHERE photo IS NULL
     """)
 
     # =================================================
-    # FIX EMPTY VERIFIED
+    # FIX VERIFIED
     # =================================================
 
     conn.execute("""
         UPDATE providers
-
         SET verified = 0
-
         WHERE verified IS NULL
     """)
 
@@ -580,6 +539,16 @@ def create_database():
     conn.close()
 
     migrate_passwords()
+
+
+# =====================================================
+# IMPORTANT DATABASE INITIALIZATION
+# =====================================================
+
+# Render / Gunicorn imports app.py directly.
+# Therefore database initialization MUST happen here.
+
+create_database()
 
 
 # =====================================================
@@ -676,9 +645,7 @@ def customer_signup():
 
     existing = conn.execute("""
         SELECT id
-
         FROM customers
-
         WHERE LOWER(email) = ?
     """, (
         email,
@@ -760,9 +727,7 @@ def customer_login():
 
     customer = conn.execute("""
         SELECT *
-
         FROM customers
-
         WHERE LOWER(email) = ?
     """, (
         email,
@@ -872,13 +837,10 @@ def provider_signup():
     )
 
     try:
-
         price = int(
             price_value
         )
-
     except Exception:
-
         price = 300
 
     if (
@@ -907,9 +869,7 @@ def provider_signup():
 
     existing = conn.execute("""
         SELECT id
-
         FROM providers
-
         WHERE LOWER(email) = ?
     """, (
         email,
@@ -1005,9 +965,7 @@ def provider_login():
 
     provider = conn.execute("""
         SELECT *
-
         FROM providers
-
         WHERE LOWER(email) = ?
     """, (
         email,
@@ -1145,9 +1103,7 @@ def upload_provider_photo():
 
     provider = conn.execute("""
         SELECT id, photo
-
         FROM providers
-
         WHERE LOWER(email) = ?
     """, (
         provider_email,
@@ -1205,9 +1161,7 @@ def upload_provider_photo():
 
     conn.execute("""
         UPDATE providers
-
         SET photo = ?
-
         WHERE id = ?
     """, (
         safe_filename,
@@ -1255,9 +1209,7 @@ def provider_profile(provider_email):
             price,
             photo,
             verified
-
         FROM providers
-
         WHERE LOWER(email) = ?
     """, (
         email,
@@ -1278,9 +1230,7 @@ def provider_profile(provider_email):
             COUNT(*) AS review_count,
             COALESCE(AVG(rating), 0)
                 AS average_rating
-
         FROM reviews
-
         WHERE LOWER(provider_email) = ?
     """, (
         email,
@@ -1373,9 +1323,7 @@ def verify_provider():
 
     provider = conn.execute("""
         SELECT id
-
         FROM providers
-
         WHERE LOWER(email) = ?
     """, (
         provider_email,
@@ -1393,9 +1341,7 @@ def verify_provider():
 
     conn.execute("""
         UPDATE providers
-
         SET verified = 1
-
         WHERE id = ?
     """, (
         provider["id"],
@@ -1644,9 +1590,7 @@ def create_booking():
 
         provider = conn.execute("""
             SELECT *
-
             FROM providers
-
             WHERE LOWER(email) = ?
         """, (
             provider_email,
@@ -1661,9 +1605,7 @@ def create_booking():
 
             provider = conn.execute("""
                 SELECT *
-
                 FROM providers
-
                 WHERE id = ?
             """, (
                 int(provider_id),
@@ -1752,31 +1694,20 @@ def customer_bookings(customer_email):
         SELECT
             b.*,
 
-            b.provider
-                AS provider_name,
+            b.provider AS provider_name,
 
-            b.booking_date
-                AS date,
+            b.booking_date AS date,
 
-            b.booking_time
-                AS time,
+            b.booking_time AS time,
 
             CASE
-
                 WHEN EXISTS (
-
                     SELECT 1
-
                     FROM reviews r
-
                     WHERE r.booking_id = b.id
-
                 )
-
                 THEN 1
-
                 ELSE 0
-
             END AS reviewed
 
         FROM bookings b
@@ -1855,9 +1786,7 @@ def customer_bookings(customer_email):
                 )
         })
 
-    return jsonify(
-        result
-    )
+    return jsonify(result)
 
 
 # =====================================================
@@ -1880,7 +1809,6 @@ def provider_bookings(provider_email):
         SET provider_email = (
 
             SELECT email
-
             FROM providers
 
             WHERE LOWER(TRIM(providers.name))
@@ -1888,7 +1816,6 @@ def provider_bookings(provider_email):
         )
 
         WHERE provider_email IS NULL
-
         OR TRIM(provider_email) = ''
     """)
 
@@ -1898,14 +1825,11 @@ def provider_bookings(provider_email):
         SELECT
             b.*,
 
-            b.provider
-                AS provider_name,
+            b.provider AS provider_name,
 
-            b.booking_date
-                AS date,
+            b.booking_date AS date,
 
-            b.booking_time
-                AS time
+            b.booking_time AS time
 
         FROM bookings b
 
@@ -1971,13 +1895,11 @@ def provider_bookings(provider_email):
                 or "Pending"
         })
 
-    return jsonify(
-        result
-    )
+    return jsonify(result)
 
 
 # =====================================================
-# OLD GET BOOKINGS API
+# GET BOOKINGS
 # =====================================================
 
 @app.route(
@@ -1997,7 +1919,6 @@ def get_bookings():
 
         rows = conn.execute("""
             SELECT *
-
             FROM bookings
 
             WHERE
@@ -2006,9 +1927,7 @@ def get_bookings():
             OR LOWER(TRIM(provider)) = (
 
                 SELECT LOWER(TRIM(name))
-
                 FROM providers
-
                 WHERE LOWER(TRIM(email)) = ?
             )
 
@@ -2022,9 +1941,7 @@ def get_bookings():
 
         rows = conn.execute("""
             SELECT *
-
             FROM bookings
-
             ORDER BY id DESC
         """).fetchall()
 
@@ -2083,9 +2000,45 @@ def get_bookings():
                 or "Pending"
         })
 
-    return jsonify(
-        result
-    )
+    return jsonify(result)
+
+
+# =====================================================
+# CHANGE BOOKING STATUS
+# =====================================================
+
+def change_booking_status(
+    booking_id,
+    status
+):
+
+    conn = get_db()
+
+    cursor = conn.execute("""
+        UPDATE bookings
+        SET status = ?
+        WHERE id = ?
+    """, (
+        status,
+        booking_id
+    ))
+
+    conn.commit()
+    conn.close()
+
+    if cursor.rowcount == 0:
+
+        return jsonify({
+            "success": False,
+            "message":
+                "Booking not found."
+        }), 404
+
+    return jsonify({
+        "success": True,
+        "message":
+            f"Booking {status.lower()} successfully!"
+    })
 
 
 # =====================================================
@@ -2131,37 +2084,10 @@ def update_booking_status():
                 "Invalid booking status."
         }), 400
 
-    conn = get_db()
-
-    cursor = conn.execute("""
-        UPDATE bookings
-
-        SET status = ?
-
-        WHERE id = ?
-    """, (
-        status,
-        booking_id
-    ))
-
-    conn.commit()
-    conn.close()
-
-    if cursor.rowcount == 0:
-
-        return jsonify({
-            "success": False,
-            "message":
-                "Booking not found."
-        }), 404
-
-    return jsonify({
-
-        "success": True,
-
-        "message":
-            f"Booking {status.lower()} successfully!"
-    })
+    return change_booking_status(
+        booking_id,
+        status
+    )
 
 
 # =====================================================
@@ -2194,48 +2120,6 @@ def reject_booking(booking_id):
         booking_id,
         "Rejected"
     )
-
-
-# =====================================================
-# CHANGE BOOKING STATUS
-# =====================================================
-
-def change_booking_status(
-    booking_id,
-    status
-):
-
-    conn = get_db()
-
-    cursor = conn.execute("""
-        UPDATE bookings
-
-        SET status = ?
-
-        WHERE id = ?
-    """, (
-        status,
-        booking_id
-    ))
-
-    conn.commit()
-    conn.close()
-
-    if cursor.rowcount == 0:
-
-        return jsonify({
-            "success": False,
-            "message":
-                "Booking not found."
-        }), 404
-
-    return jsonify({
-
-        "success": True,
-
-        "message":
-            f"Booking {status.lower()} successfully!"
-    })
 
 
 # =====================================================
@@ -2303,9 +2187,7 @@ def submit_review():
 
     booking = conn.execute("""
         SELECT *
-
         FROM bookings
-
         WHERE id = ?
     """, (
         booking_id,
@@ -2333,9 +2215,7 @@ def submit_review():
 
     existing_review = conn.execute("""
         SELECT id
-
         FROM reviews
-
         WHERE booking_id = ?
     """, (
         booking_id,
@@ -2462,16 +2342,14 @@ def get_provider_reviews(provider_email):
         })
 
     return jsonify({
-
         "success": True,
-
         "reviews":
             reviews
     })
 
 
 # =====================================================
-# ERROR - FILE TOO LARGE
+# FILE TOO LARGE
 # =====================================================
 
 @app.errorhandler(413)
@@ -2489,19 +2367,6 @@ def file_too_large(error):
 # =====================================================
 
 if __name__ == "__main__":
-
-    create_database()
-
-    # -------------------------------------------------
-    # LOCAL:
-    # http://127.0.0.1:5000
-    #
-    # NETWORK:
-    # http://YOUR-LAN-IP:5000
-    #
-    # ONLINE HOST:
-    # PORT is automatically provided by hosting service
-    # -------------------------------------------------
 
     port = int(
         os.environ.get(
