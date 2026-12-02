@@ -1,0 +1,5300 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+      content="width=device-width, initial-scale=1.0">
+
+<link rel="stylesheet" href="style.css">
+
+<title>Namma Service</title>
+
+<style>
+
+/* =====================================================
+   PROVIDER PROFILE PHOTO
+===================================================== */
+
+.provider-profile {
+    position: relative !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    text-align: center !important;
+    gap: 18px !important;
+    width: 100% !important;
+    min-height: auto !important;
+    overflow: hidden !important;
+    background: #ffffff !important;
+    padding: 30px !important;
+    border-radius: 18px !important;
+    box-sizing: border-box !important;
+}
+
+.photo-profile-avatar {
+    width: 130px !important;
+    height: 130px !important;
+    min-width: 130px !important;
+    min-height: 130px !important;
+    max-width: 130px !important;
+    max-height: 130px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    overflow: hidden !important;
+    border-radius: 50% !important;
+    background: #eef2ff !important;
+    border: 4px solid #ffffff !important;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.12) !important;
+    position: relative !important;
+    flex-shrink: 0 !important;
+    margin: 0 auto !important;
+}
+
+.provider-profile-photo {
+    width: 100% !important;
+    height: 100% !important;
+    display: block !important;
+    object-fit: cover !important;
+    object-position: center !important;
+    border-radius: 50% !important;
+    position: absolute !important;
+    top: 0 !important;
+    left: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    z-index: 5 !important;
+}
+
+.provider-profile-avatar-fallback {
+    width: 100% !important;
+    height: 100% !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    border-radius: 50% !important;
+    background: #eef2ff !important;
+    font-size: 45px !important;
+    overflow: hidden !important;
+    position: absolute !important;
+    top: 0 !important;
+    left: 0 !important;
+    z-index: 1 !important;
+}
+
+.provider-profile .profile-info {
+    width: 100% !important;
+    max-width: 700px !important;
+    min-width: 0 !important;
+    position: relative !important;
+    z-index: 2 !important;
+    text-align: center !important;
+}
+
+.provider-profile .profile-title-row {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    flex-wrap: wrap !important;
+    gap: 10px !important;
+    margin-bottom: 10px !important;
+}
+
+.provider-profile .profile-title-row h3 {
+    margin: 0 !important;
+}
+
+.provider-profile .profile-info > p {
+    margin: 7px 0 !important;
+    color: #64748b !important;
+    line-height: 1.5 !important;
+}
+
+.profile-verified {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    white-space: nowrap !important;
+}
+
+.provider-photo-upload {
+    width: 100% !important;
+    max-width: 500px !important;
+    margin: 22px auto 0 auto !important;
+    padding: 18px !important;
+    background: #f8fafc !important;
+    border: 1px solid #e5e7eb !important;
+    border-radius: 14px !important;
+    box-sizing: border-box !important;
+    text-align: center !important;
+}
+
+.provider-photo-upload h4 {
+    margin: 0 0 6px 0 !important;
+}
+
+.provider-photo-upload p {
+    margin: 0 0 14px 0 !important;
+    color: #64748b !important;
+}
+
+.provider-photo-upload .book-provider-btn {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 8px !important;
+    margin: 0 auto !important;
+}
+
+#photoUploadStatus {
+    display: block !important;
+    margin: 10px 0 0 0 !important;
+    color: #16a34a !important;
+    font-weight: 600 !important;
+}
+
+/* =====================================================
+   PROVIDER CARD PHOTO
+===================================================== */
+
+.provider-card .provider-avatar {
+    width: 72px !important;
+    height: 72px !important;
+    min-width: 72px !important;
+    min-height: 72px !important;
+    max-width: 72px !important;
+    max-height: 72px !important;
+    overflow: hidden !important;
+    border-radius: 50% !important;
+    position: relative !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    flex-shrink: 0 !important;
+}
+
+.provider-card .provider-photo-img {
+    width: 100% !important;
+    height: 100% !important;
+    display: block !important;
+    object-fit: cover !important;
+    object-position: center !important;
+    border-radius: 50% !important;
+    position: absolute !important;
+    top: 0 !important;
+    left: 0 !important;
+    z-index: 5 !important;
+}
+
+.provider-card .provider-avatar-fallback {
+    width: 100% !important;
+    height: 100% !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    border-radius: 50% !important;
+    position: absolute !important;
+    top: 0 !important;
+    left: 0 !important;
+    z-index: 1 !important;
+}
+
+/* =====================================================
+   VIEW PROFILE PAGE
+===================================================== */
+
+.provider-view-page {
+    width: 100%;
+    max-width: 1100px;
+    margin: 30px auto;
+    padding: 0 20px 50px;
+    box-sizing: border-box;
+}
+
+.provider-view-card {
+    background: #ffffff;
+    border-radius: 22px;
+    padding: 30px;
+    box-shadow: 0 10px 35px rgba(15, 23, 42, 0.08);
+}
+
+.provider-view-top {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    padding-bottom: 25px;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.provider-view-photo {
+    width: 130px;
+    height: 130px;
+    min-width: 130px;
+    border-radius: 50%;
+    overflow: hidden;
+    background: #eef2ff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+.provider-view-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+.provider-view-photo-fallback {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 48px;
+}
+
+.provider-view-main {
+    flex: 1;
+}
+
+.provider-view-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 8px;
+}
+
+.provider-view-title h2 {
+    margin: 0;
+}
+
+.provider-view-service {
+    display: inline-block;
+    padding: 7px 13px;
+    background: #eef2ff;
+    color: #4f46e5;
+    border-radius: 20px;
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.provider-view-rating {
+    margin-top: 12px;
+    font-size: 15px;
+}
+
+.provider-view-rating strong {
+    color: #111827;
+}
+
+.provider-view-rating span {
+    color: #64748b;
+}
+
+.provider-view-details {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin-top: 25px;
+}
+
+.provider-view-detail {
+    background: #f8fafc;
+    border: 1px solid #e5e7eb;
+    border-radius: 14px;
+    padding: 17px;
+}
+
+.provider-view-detail span {
+    display: block;
+    font-size: 13px;
+    color: #64748b;
+    margin-bottom: 6px;
+}
+
+.provider-view-detail strong {
+    display: block;
+    color: #172033;
+}
+
+.provider-view-actions {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 25px;
+}
+
+.provider-view-actions button {
+    min-width: 150px;
+}
+
+.provider-reviews-section {
+    margin-top: 25px;
+    background: #ffffff;
+    border-radius: 18px;
+    padding: 25px;
+    box-shadow: 0 8px 30px rgba(15, 23, 42, 0.06);
+}
+
+.provider-reviews-section h3 {
+    margin-top: 0;
+}
+
+.public-review-card {
+    padding: 16px 0;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.public-review-card:last-child {
+    border-bottom: none;
+}
+
+.public-review-top {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+.public-review-stars {
+    color: #f59e0b;
+    letter-spacing: 1px;
+}
+
+.public-review-name {
+    font-weight: 700;
+}
+
+.public-review-date {
+    color: #64748b;
+    font-size: 13px;
+    margin-top: 3px;
+}
+
+.public-review-text {
+    color: #475569;
+    line-height: 1.6;
+    margin-bottom: 0;
+}
+
+/* =====================================================
+   MOBILE
+===================================================== */
+
+@media (max-width: 700px) {
+
+    .provider-profile {
+        padding: 22px 16px !important;
+        gap: 15px !important;
+    }
+
+    .photo-profile-avatar {
+        width: 110px !important;
+        height: 110px !important;
+        min-width: 110px !important;
+        min-height: 110px !important;
+        max-width: 110px !important;
+        max-height: 110px !important;
+    }
+
+    .provider-profile-avatar-fallback {
+        font-size: 38px !important;
+    }
+
+    .provider-profile .profile-title-row {
+        flex-direction: column !important;
+        gap: 7px !important;
+    }
+
+    .provider-photo-upload {
+        max-width: 100% !important;
+    }
+
+    .provider-view-page {
+        padding: 0 12px 30px;
+        margin-top: 20px;
+    }
+
+    .provider-view-card {
+        padding: 20px 16px;
+    }
+
+    .provider-view-top {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .provider-view-main {
+        width: 100%;
+    }
+
+    .provider-view-title {
+        justify-content: center;
+    }
+
+    .provider-view-details {
+        grid-template-columns: 1fr;
+    }
+
+    .provider-view-actions {
+        flex-direction: column;
+    }
+
+    .provider-view-actions button {
+        width: 100%;
+    }
+
+    .public-review-top {
+        flex-direction: column;
+        gap: 6px;
+    }
+}
+
+</style>
+
+</head>
+
+<body>
+
+
+<!-- =====================================================
+     CUSTOMER LOGIN / SIGNUP
+===================================================== -->
+
+<div id="authPage" class="auth-page">
+
+<div class="auth-box">
+
+<div class="brand-logo">
+🛠️
+</div>
+
+<h1>
+Namma Service
+</h1>
+
+<p class="auth-subtitle">
+Find Trusted Local Services
+</p>
+
+
+<!-- CUSTOMER LOGIN -->
+
+<div id="customerLogin">
+
+<h2>
+Customer Login
+</h2>
+
+<input
+type="email"
+id="loginEmail"
+placeholder="Email">
+
+<input
+type="password"
+id="loginPassword"
+placeholder="Password">
+
+<button onclick="customerLogin()">
+Login
+</button>
+
+<p class="auth-switch">
+
+Don't have an account?
+
+<span onclick="showCustomerSignup()">
+Create Account
+</span>
+
+</p>
+
+<p
+class="provider-login-link"
+onclick="showProviderLogin()">
+
+👨‍🔧 Provider Login
+
+</p>
+
+</div>
+
+
+<!-- CUSTOMER SIGNUP -->
+
+<div
+id="customerSignup"
+style="display:none;">
+
+<h2>
+Create Customer Account
+</h2>
+
+<input
+type="text"
+id="signupName"
+placeholder="Full Name">
+
+<input
+type="email"
+id="signupEmail"
+placeholder="Email">
+
+<input
+type="password"
+id="signupPassword"
+placeholder="Password">
+
+<input
+type="text"
+id="signupPhone"
+placeholder="Phone Number">
+
+<button onclick="customerSignup()">
+Sign Up
+</button>
+
+<p class="auth-switch">
+
+Already have an account?
+
+<span onclick="showCustomerLogin()">
+Login
+</span>
+
+</p>
+
+<p
+class="provider-login-link"
+onclick="showProviderLogin()">
+
+👨‍🔧 Provider Login
+
+</p>
+
+</div>
+
+
+<!-- PROVIDER LOGIN -->
+
+<div
+id="providerLogin"
+style="display:none;">
+
+<h2>
+Provider Login
+</h2>
+
+<input
+type="email"
+id="providerEmail"
+placeholder="Provider Email">
+
+<input
+type="password"
+id="providerPassword"
+placeholder="Password">
+
+<button onclick="providerLogin()">
+Provider Login
+</button>
+
+<p class="auth-switch">
+
+New Provider?
+
+<span onclick="showProviderSignup()">
+Register
+</span>
+
+</p>
+
+<p
+class="provider-login-link"
+onclick="showCustomerLogin()">
+
+👤 Customer Login
+
+</p>
+
+</div>
+
+
+<!-- PROVIDER SIGNUP -->
+
+<div
+id="providerSignup"
+style="display:none;">
+
+<h2>
+Provider Registration
+</h2>
+
+<input
+type="text"
+id="providerName"
+placeholder="Business / Provider Name">
+
+<input
+type="email"
+id="providerSignupEmail"
+placeholder="Email">
+
+<input
+type="password"
+id="providerSignupPassword"
+placeholder="Password">
+
+<select id="providerService">
+
+<option value="">
+Select Service
+</option>
+
+<option value="Electrician">
+Electrician
+</option>
+
+<option value="Plumber">
+Plumber
+</option>
+
+<option value="Mechanic">
+Mechanic
+</option>
+
+<option value="AC Service">
+AC Service
+</option>
+
+<option value="Mobile Repair">
+Mobile Repair
+</option>
+
+</select>
+
+<input
+type="text"
+id="providerPhone"
+placeholder="Phone Number">
+
+<input
+type="text"
+id="providerLocation"
+placeholder="Location">
+
+<input
+type="number"
+id="providerPrice"
+placeholder="Starting Price">
+
+<button onclick="providerSignup()">
+Register Provider
+</button>
+
+<p class="auth-switch">
+
+Already registered?
+
+<span onclick="showProviderLogin()">
+Login
+</span>
+
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+
+<!-- =====================================================
+     MAIN APP
+===================================================== -->
+
+<div
+id="mainApp"
+style="display:none;">
+
+
+<header class="main-header">
+
+<div class="header-left">
+
+<div class="logo-small">
+🛠️
+</div>
+
+<div>
+
+<h2>
+Namma Service
+</h2>
+
+<p>
+Trusted Local Services
+</p>
+
+</div>
+
+</div>
+
+
+<div class="header-right">
+
+<button
+class="nav-btn"
+onclick="showHome()">
+
+🏠 Home
+
+</button>
+
+<button
+class="nav-btn"
+onclick="showMyBookings()">
+
+📋 My Bookings
+
+</button>
+
+<button
+class="logout-btn"
+onclick="logout()">
+
+Logout
+
+</button>
+
+</div>
+
+</header>
+
+
+<!-- =====================================================
+     HOME
+===================================================== -->
+
+<main id="homePage">
+
+<section class="hero-section">
+
+<div class="hero-content">
+
+<div class="hero-badge">
+⭐ Trusted Local Services
+</div>
+
+<h1>
+Find Trusted Local Services
+</h1>
+
+<p>
+Book reliable service providers near you
+</p>
+
+<div class="hero-buttons">
+
+<button
+onclick="document.getElementById('servicesSection').scrollIntoView({behavior:'smooth'})">
+
+🔎 Find a Service
+
+</button>
+
+<button
+class="hero-outline"
+onclick="document.getElementById('providersSection').scrollIntoView({behavior:'smooth'})">
+
+👨‍🔧 View Providers
+
+</button>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- SERVICES -->
+
+<section
+id="servicesSection"
+class="section">
+
+<div class="section-heading">
+
+<span class="section-tag">
+OUR SERVICES
+</span>
+
+<h2>
+Choose a Service
+</h2>
+
+<p>
+Select the service you need
+</p>
+
+</div>
+
+
+<div class="services-grid">
+
+<div
+class="service-card"
+onclick="loadProviders('Electrician')">
+
+<div class="service-icon electrician">
+⚡
+</div>
+
+<h3>
+Electrician
+</h3>
+
+<p>
+Electrical repair & installation
+</p>
+
+<span>
+Find providers →
+</span>
+
+</div>
+
+
+<div
+class="service-card"
+onclick="loadProviders('Plumber')">
+
+<div class="service-icon plumber">
+🔧
+</div>
+
+<h3>
+Plumber
+</h3>
+
+<p>
+Plumbing repair & maintenance
+</p>
+
+<span>
+Find providers →
+</span>
+
+</div>
+
+
+<div
+class="service-card"
+onclick="loadProviders('Mechanic')">
+
+<div class="service-icon mechanic">
+🚗
+</div>
+
+<h3>
+Mechanic
+</h3>
+
+<p>
+Vehicle repair & service
+</p>
+
+<span>
+Find providers →
+</span>
+
+</div>
+
+
+<div
+class="service-card"
+onclick="loadProviders('AC Service')">
+
+<div class="service-icon ac">
+❄️
+</div>
+
+<h3>
+AC Service
+</h3>
+
+<p>
+AC repair & maintenance
+</p>
+
+<span>
+Find providers →
+</span>
+
+</div>
+
+
+<div
+class="service-card"
+onclick="loadProviders('Mobile Repair')">
+
+<div class="service-icon mobile">
+📱
+</div>
+
+<h3>
+Mobile Repair
+</h3>
+
+<p>
+Mobile repair & service
+</p>
+
+<span>
+Find providers →
+</span>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- PROVIDERS -->
+
+<section
+id="providersSection"
+class="section providers-section">
+
+<div class="section-heading">
+
+<span class="section-tag">
+SERVICE PROVIDERS
+</span>
+
+<h2>
+Find a Trusted Provider
+</h2>
+
+<p>
+Compare providers and book the right person
+</p>
+
+</div>
+
+
+<div class="provider-search-box">
+
+<div class="search-wrapper">
+
+<span>
+🔍
+</span>
+
+<input
+type="text"
+id="providerSearch"
+placeholder="Search provider or service..."
+oninput="filterProviders()">
+
+</div>
+
+
+<div class="filter-wrapper">
+
+<span>
+⚙️
+</span>
+
+<select
+id="serviceFilter"
+onchange="filterProviders()">
+
+<option value="">
+All Services
+</option>
+
+<option value="Electrician">
+Electrician
+</option>
+
+<option value="Plumber">
+Plumber
+</option>
+
+<option value="Mechanic">
+Mechanic
+</option>
+
+<option value="AC Service">
+AC Service
+</option>
+
+<option value="Mobile Repair">
+Mobile Repair
+</option>
+
+</select>
+
+</div>
+
+</div>
+
+
+<div
+id="providerContainer"
+class="providers-grid">
+</div>
+
+</section>
+
+</main>
+
+
+<!-- =====================================================
+     PROVIDER PUBLIC PROFILE
+===================================================== -->
+
+<section
+id="providerViewPage"
+class="page-section"
+style="display:none;">
+
+<div class="provider-view-page">
+
+<button
+class="back-btn"
+onclick="showHome()">
+
+← Back to Providers
+
+</button>
+
+
+<div
+id="providerViewContent">
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- =====================================================
+     BOOKING PAGE
+===================================================== -->
+
+<section
+id="bookingPage"
+class="page-section"
+style="display:none;">
+
+<div class="booking-container">
+
+<button
+class="back-btn"
+onclick="showHome()">
+
+← Back
+
+</button>
+
+
+<div class="booking-card">
+
+<div class="booking-header">
+
+<div class="booking-service-icon">
+🛠️
+</div>
+
+<div>
+
+<h2>
+Book Service
+</h2>
+
+<p id="bookingProviderName">
+Provider
+</p>
+
+</div>
+
+</div>
+
+
+<form
+id="bookingForm"
+onsubmit="submitBooking(event)">
+
+<input
+type="hidden"
+id="bookingProviderId">
+
+<input
+type="hidden"
+id="bookingProviderEmail">
+
+<input
+type="hidden"
+id="bookingService">
+
+
+<label>
+Your Name
+</label>
+
+<input
+type="text"
+id="bookingCustomerName"
+required>
+
+
+<label>
+Phone Number
+</label>
+
+<input
+type="text"
+id="bookingPhone"
+required>
+
+
+<label>
+Address
+</label>
+
+<textarea
+id="bookingAddress"
+rows="3"
+required
+placeholder="Enter your service address"></textarea>
+
+
+<div class="form-row">
+
+<div>
+
+<label>
+Date
+</label>
+
+<input
+type="date"
+id="bookingDate"
+required>
+
+</div>
+
+
+<div>
+
+<label>
+Time
+</label>
+
+<input
+type="time"
+id="bookingTime"
+required>
+
+</div>
+
+</div>
+
+
+<label>
+Problem / Service Required
+</label>
+
+<textarea
+id="bookingProblem"
+rows="4"
+required
+placeholder="Describe your problem"></textarea>
+
+
+<button
+type="submit"
+class="booking-submit">
+
+📅 Confirm Booking
+
+</button>
+
+</form>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- BOOKING SUCCESS -->
+
+<div
+id="bookingSuccess"
+class="success-overlay"
+style="display:none;">
+
+<div class="success-box">
+
+<div class="success-icon">
+✓
+</div>
+
+<h2>
+Booking Successful!
+</h2>
+
+<p>
+Your booking has been sent to the provider.
+</p>
+
+<button onclick="showMyBookings()">
+📋 View My Bookings
+</button>
+
+</div>
+
+</div>
+
+
+<!-- =====================================================
+     MY BOOKINGS
+===================================================== -->
+
+<section
+id="myBookingsPage"
+class="page-section"
+style="display:none;">
+
+<div class="page-container">
+
+<div class="page-title">
+
+<span class="section-tag">
+BOOKINGS
+</span>
+
+<h2>
+📋 My Bookings
+</h2>
+
+<p>
+Track your service requests
+</p>
+
+</div>
+
+
+<div
+id="myBookingsContainer"
+class="my-bookings-container">
+</div>
+
+</div>
+
+</section>
+
+
+<!-- =====================================================
+     PROVIDER DASHBOARD
+===================================================== -->
+
+<section
+id="providerDashboard"
+class="page-section"
+style="display:none;">
+
+<div class="dashboard-container">
+
+<div class="dashboard-header">
+
+<div>
+
+<span class="section-tag">
+PROVIDER PANEL
+</span>
+
+<h2>
+👨‍🔧 Provider Dashboard
+</h2>
+
+<p>
+Manage your bookings and customer reviews
+</p>
+
+</div>
+
+
+<button
+onclick="logout()"
+class="logout-btn">
+
+Logout
+
+</button>
+
+</div>
+
+
+<div
+id="providerProfile"
+class="provider-profile">
+</div>
+
+
+<!-- STATS -->
+
+<div class="stats-grid">
+
+<div class="stat-card">
+
+<div class="stat-icon blue">
+📋
+</div>
+
+<div>
+
+<span>
+Total Bookings
+</span>
+
+<strong id="totalBookings">
+0
+</strong>
+
+</div>
+
+</div>
+
+
+<div class="stat-card">
+
+<div class="stat-icon orange">
+⏳
+</div>
+
+<div>
+
+<span>
+Pending
+</span>
+
+<strong id="pendingBookings">
+0
+</strong>
+
+</div>
+
+</div>
+
+
+<div class="stat-card">
+
+<div class="stat-icon green">
+✓
+</div>
+
+<div>
+
+<span>
+Accepted
+</span>
+
+<strong id="acceptedBookings">
+0
+</strong>
+
+</div>
+
+</div>
+
+
+<div class="stat-card">
+
+<div class="stat-icon red">
+✕
+</div>
+
+<div>
+
+<span>
+Rejected
+</span>
+
+<strong id="rejectedBookings">
+0
+</strong>
+
+</div>
+
+</div>
+
+</div>
+
+
+<!-- REVIEWS -->
+
+<div class="dashboard-card">
+
+<div class="dashboard-card-header">
+
+<div>
+
+<h3>
+⭐ Customer Reviews
+</h3>
+
+<p>
+See what your customers say
+</p>
+
+</div>
+
+
+<div
+id="providerRatingSummary"
+class="rating-summary">
+</div>
+
+</div>
+
+
+<div
+id="providerReviews"
+class="reviews-list">
+</div>
+
+</div>
+
+
+<!-- BOOKINGS -->
+
+<div class="dashboard-card">
+
+<div class="dashboard-card-header">
+
+<div>
+
+<h3>
+📅 Customer Bookings
+</h3>
+
+<p>
+Manage your service requests
+</p>
+
+</div>
+
+</div>
+
+
+<div
+id="providerBookings"
+class="provider-bookings">
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- REVIEW MODAL -->
+
+<div
+id="reviewModal"
+class="modal-overlay"
+style="display:none;">
+
+<div class="review-modal">
+
+<button
+class="modal-close"
+onclick="closeReviewModal()">
+
+×
+
+</button>
+
+<div class="review-icon">
+⭐
+</div>
+
+<h2>
+Rate Your Service
+</h2>
+
+<p id="reviewProviderName">
+Provider
+</p>
+
+<input
+type="hidden"
+id="reviewBookingId">
+
+<div class="star-rating">
+
+<span onclick="setRating(1)">
+★
+</span>
+
+<span onclick="setRating(2)">
+★
+</span>
+
+<span onclick="setRating(3)">
+★
+</span>
+
+<span onclick="setRating(4)">
+★
+</span>
+
+<span onclick="setRating(5)">
+★
+</span>
+
+</div>
+
+
+<textarea
+id="reviewText"
+rows="4"
+placeholder="Write your review..."></textarea>
+
+
+<button onclick="submitReview()">
+⭐ Submit Review
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+
+<script>
+
+/* =========================================================
+   CONFIG
+========================================================= */
+
+const API_BASE = "";
+
+
+/* =========================================================
+   GLOBAL VARIABLES
+========================================================= */
+
+let currentCustomer =
+JSON.parse(
+localStorage.getItem("currentCustomer") || "null"
+);
+
+let currentProvider =
+JSON.parse(
+localStorage.getItem("currentProvider") || "null"
+);
+
+let allProviders = [];
+
+let selectedRating = 0;
+
+
+/* =========================================================
+   PHOTO URL
+========================================================= */
+
+function getPhotoUrl(photo) {
+
+    if (
+        photo === null ||
+        photo === undefined
+    ) {
+        return "";
+    }
+
+    let value =
+        String(photo).trim();
+
+    if (!value) {
+        return "";
+    }
+
+    if (
+        value.startsWith("http://") ||
+        value.startsWith("https://") ||
+        value.startsWith("data:")
+    ) {
+        return value;
+    }
+
+    if (
+        value.startsWith("/uploads/providers/")
+    ) {
+        return value;
+    }
+
+    if (
+        value.startsWith("uploads/providers/")
+    ) {
+        return "/" + value;
+    }
+
+    if (
+        value.startsWith("providers/")
+    ) {
+        return "/uploads/" + value;
+    }
+
+    if (
+        value.startsWith("/providers/")
+    ) {
+        return "/uploads" + value;
+    }
+
+    value =
+        value.replace(/^\/+/, "");
+
+    return "/uploads/providers/" + value;
+}
+
+
+/* =========================================================
+   CACHE FIX
+========================================================= */
+
+function getFreshPhotoUrl(photo) {
+
+    const url =
+        getPhotoUrl(photo);
+
+    if (!url) {
+        return "";
+    }
+
+    if (
+        url.startsWith("data:")
+    ) {
+        return url;
+    }
+
+    return (
+        url +
+        (url.includes("?") ? "&" : "?") +
+        "v=" +
+        Date.now()
+    );
+}
+
+
+/* =========================================================
+   HTML ESCAPE
+========================================================= */
+
+function escapeHtml(value) {
+
+    if (
+        value === null ||
+        value === undefined
+    ) {
+        return "";
+    }
+
+    return String(value)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+}
+
+
+function escapeJs(value) {
+
+    if (
+        value === null ||
+        value === undefined
+    ) {
+        return "";
+    }
+
+    return String(value)
+        .replace(/\\/g, "\\\\")
+        .replace(/'/g, "\\'")
+        .replace(/"/g, '\\"')
+        .replace(/\n/g, "\\n")
+        .replace(/\r/g, "\\r");
+}
+
+
+/* =========================================================
+   STATUS
+========================================================= */
+
+function normalizeStatus(status) {
+
+    if (!status) {
+        return "Pending";
+    }
+
+    const value =
+        String(status).toLowerCase();
+
+    if (
+        value === "accepted"
+    ) {
+        return "Accepted";
+    }
+
+    if (
+        value === "rejected"
+    ) {
+        return "Rejected";
+    }
+
+    return "Pending";
+}
+
+
+/* =========================================================
+   SERVICE ICON
+========================================================= */
+
+function getServiceIcon(service) {
+
+    if (service === "Electrician") {
+        return "⚡";
+    }
+
+    if (service === "Plumber") {
+        return "🔧";
+    }
+
+    if (service === "Mechanic") {
+        return "🚗";
+    }
+
+    if (service === "AC Service") {
+        return "❄️";
+    }
+
+    return "📱";
+}
+
+
+/* =========================================================
+   AUTH
+========================================================= */
+
+function showCustomerLogin() {
+
+    document.getElementById("customerLogin").style.display = "block";
+    document.getElementById("customerSignup").style.display = "none";
+    document.getElementById("providerLogin").style.display = "none";
+    document.getElementById("providerSignup").style.display = "none";
+
+}
+
+
+function showCustomerSignup() {
+
+    document.getElementById("customerLogin").style.display = "none";
+    document.getElementById("customerSignup").style.display = "block";
+    document.getElementById("providerLogin").style.display = "none";
+    document.getElementById("providerSignup").style.display = "none";
+
+}
+
+
+function showProviderLogin() {
+
+    document.getElementById("customerLogin").style.display = "none";
+    document.getElementById("customerSignup").style.display = "none";
+    document.getElementById("providerLogin").style.display = "block";
+    document.getElementById("providerSignup").style.display = "none";
+
+}
+
+
+function showProviderSignup() {
+
+    document.getElementById("customerLogin").style.display = "none";
+    document.getElementById("customerSignup").style.display = "none";
+    document.getElementById("providerLogin").style.display = "none";
+    document.getElementById("providerSignup").style.display = "block";
+
+}
+
+
+/* =========================================================
+   CUSTOMER SIGNUP
+========================================================= */
+
+async function customerSignup() {
+
+    const name =
+        document.getElementById("signupName").value.trim();
+
+    const email =
+        document.getElementById("signupEmail").value.trim();
+
+    const password =
+        document.getElementById("signupPassword").value;
+
+    const phone =
+        document.getElementById("signupPhone").value.trim();
+
+    if (
+        !name ||
+        !email ||
+        !password ||
+        !phone
+    ) {
+        alert("Please fill all fields.");
+        return;
+    }
+
+    try {
+
+        const response =
+            await fetch(
+                API_BASE + "/api/customer/signup",
+                {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({
+                        name,
+                        email,
+                        password,
+                        phone
+                    })
+                }
+            );
+
+        const result =
+            await response.json();
+
+        if (
+            !response.ok ||
+            !result.success
+        ) {
+            alert(
+                result.message ||
+                "Signup failed."
+            );
+            return;
+        }
+
+        alert(
+            "Account created successfully!"
+        );
+
+        showCustomerLogin();
+
+    } catch (error) {
+
+        alert(
+            "Server error. Please try again."
+        );
+
+    }
+}
+
+
+/* =========================================================
+   CUSTOMER LOGIN
+========================================================= */
+
+async function customerLogin() {
+
+    const email =
+        document.getElementById("loginEmail").value.trim();
+
+    const password =
+        document.getElementById("loginPassword").value;
+
+    if (!email || !password) {
+
+        alert(
+            "Please enter email and password."
+        );
+
+        return;
+    }
+
+    try {
+
+        const response =
+            await fetch(
+                API_BASE + "/api/customer/login",
+                {
+                    method: "POST",
+                    headers: {
+                        "Content-Type":
+                            "application/json"
+                    },
+                    body:
+                        JSON.stringify({
+                            email,
+                            password
+                        })
+                }
+            );
+
+        const result =
+            await response.json();
+
+        if (
+            !response.ok ||
+            !result.success
+        ) {
+
+            alert(
+                result.message ||
+                "Login failed."
+            );
+
+            return;
+        }
+
+        currentCustomer =
+            result.customer;
+
+        localStorage.setItem(
+            "currentCustomer",
+            JSON.stringify(
+                currentCustomer
+            )
+        );
+
+        document.getElementById(
+            "authPage"
+        ).style.display = "none";
+
+        document.getElementById(
+            "mainApp"
+        ).style.display = "block";
+
+        showHome();
+
+    } catch (error) {
+
+        alert(
+            "Server error. Please try again."
+        );
+
+    }
+}
+
+
+/* =========================================================
+   PROVIDER SIGNUP
+========================================================= */
+
+async function providerSignup() {
+
+    const name =
+        document.getElementById("providerName").value.trim();
+
+    const email =
+        document.getElementById("providerSignupEmail").value.trim();
+
+    const password =
+        document.getElementById("providerSignupPassword").value;
+
+    const service =
+        document.getElementById("providerService").value;
+
+    const phone =
+        document.getElementById("providerPhone").value.trim();
+
+    const location =
+        document.getElementById("providerLocation").value.trim();
+
+    const price =
+        document.getElementById("providerPrice").value;
+
+    if (
+        !name ||
+        !email ||
+        !password ||
+        !service ||
+        !phone ||
+        !location ||
+        !price
+    ) {
+
+        alert(
+            "Please fill all provider fields."
+        );
+
+        return;
+    }
+
+    try {
+
+        const response =
+            await fetch(
+                API_BASE + "/api/provider/signup",
+                {
+                    method: "POST",
+                    headers: {
+                        "Content-Type":
+                            "application/json"
+                    },
+                    body:
+                        JSON.stringify({
+                            name,
+                            email,
+                            password,
+                            service,
+                            phone,
+                            location,
+                            price
+                        })
+                }
+            );
+
+        const result =
+            await response.json();
+
+        if (
+            !response.ok ||
+            !result.success
+        ) {
+
+            alert(
+                result.message ||
+                "Provider registration failed."
+            );
+
+            return;
+        }
+
+        alert(
+            "Provider registered successfully!"
+        );
+
+        showProviderLogin();
+
+    } catch (error) {
+
+        alert(
+            "Server error. Please try again."
+        );
+
+    }
+}
+
+
+/* =========================================================
+   PROVIDER LOGIN
+========================================================= */
+
+async function providerLogin() {
+
+    const email =
+        document.getElementById("providerEmail").value.trim();
+
+    const password =
+        document.getElementById("providerPassword").value;
+
+    if (!email || !password) {
+
+        alert(
+            "Please enter provider email and password."
+        );
+
+        return;
+    }
+
+    try {
+
+        const response =
+            await fetch(
+                API_BASE + "/api/provider/login",
+                {
+                    method: "POST",
+                    headers: {
+                        "Content-Type":
+                            "application/json"
+                    },
+                    body:
+                        JSON.stringify({
+                            email,
+                            password
+                        })
+                }
+            );
+
+        const result =
+            await response.json();
+
+        if (
+            !response.ok ||
+            !result.success
+        ) {
+
+            alert(
+                result.message ||
+                "Provider login failed."
+            );
+
+            return;
+        }
+
+        currentProvider =
+            result.provider;
+
+        if (
+            currentProvider &&
+            currentProvider.photo
+        ) {
+
+            currentProvider.photo =
+                getPhotoUrl(
+                    currentProvider.photo
+                );
+
+        }
+
+        localStorage.setItem(
+            "currentProvider",
+            JSON.stringify(
+                currentProvider
+            )
+        );
+
+        document.getElementById(
+            "authPage"
+        ).style.display = "none";
+
+        document.getElementById(
+            "mainApp"
+        ).style.display = "block";
+
+        showProviderDashboard();
+
+    } catch (error) {
+
+        alert(
+            "Server error. Please try again."
+        );
+
+    }
+}
+
+
+/* =========================================================
+   HOME
+========================================================= */
+
+function showHome() {
+
+    document.getElementById("homePage").style.display = "block";
+    document.getElementById("bookingPage").style.display = "none";
+    document.getElementById("providerViewPage").style.display = "none";
+    document.getElementById("myBookingsPage").style.display = "none";
+    document.getElementById("providerDashboard").style.display = "none";
+    document.getElementById("bookingSuccess").style.display = "none";
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+
+    loadProviders();
+}
+
+
+/* =========================================================
+   LOAD PROVIDERS
+========================================================= */
+
+async function loadProviders(service = "") {
+
+    try {
+
+        const response =
+            await fetch(
+                API_BASE + "/api/providers",
+                {
+                    cache: "no-store"
+                }
+            );
+
+        allProviders =
+            await response.json();
+
+        document.getElementById(
+            "serviceFilter"
+        ).value = service;
+
+        document.getElementById(
+            "providerSearch"
+        ).value = "";
+
+        renderProviders(service);
+
+        document.getElementById(
+            "providersSection"
+        ).scrollIntoView({
+            behavior: "smooth"
+        });
+
+    } catch (error) {
+
+        console.error(error);
+
+        document.getElementById(
+            "providerContainer"
+        ).innerHTML = `
+
+            <div class="no-provider">
+
+                <div>
+                    ⚠️
+                </div>
+
+                <h3>
+                    Unable to load providers
+                </h3>
+
+                <p>
+                    Please check whether Flask server is running.
+                </p>
+
+            </div>
+
+        `;
+    }
+}
+
+
+/* =========================================================
+   RENDER PROVIDERS
+========================================================= */
+
+function renderProviders(
+    service = "",
+    search = ""
+) {
+
+    const container =
+        document.getElementById(
+            "providerContainer"
+        );
+
+    container.innerHTML = "";
+
+    const searchText =
+        search.toLowerCase().trim();
+
+    const filtered =
+        allProviders.filter(
+            provider => {
+
+                const providerService =
+                    String(
+                        provider.service || ""
+                    ).toLowerCase();
+
+                const providerName =
+                    String(
+                        provider.name || ""
+                    ).toLowerCase();
+
+                const serviceMatch =
+                    !service ||
+                    providerService ===
+                    service.toLowerCase();
+
+                const searchMatch =
+                    !searchText ||
+                    providerName.includes(
+                        searchText
+                    ) ||
+                    providerService.includes(
+                        searchText
+                    );
+
+                return (
+                    serviceMatch &&
+                    searchMatch
+                );
+            }
+        );
+
+
+    if (
+        filtered.length === 0
+    ) {
+
+        container.innerHTML = `
+
+            <div class="no-provider">
+
+                <div class="no-provider-icon">
+                    🔎
+                </div>
+
+                <h3>
+                    No providers found
+                </h3>
+
+                <p>
+                    Try another provider name or service.
+                </p>
+
+            </div>
+
+        `;
+
+        return;
+    }
+
+
+    filtered.forEach(
+        provider => {
+
+            const card =
+                document.createElement(
+                    "div"
+                );
+
+            card.className =
+                "provider-card";
+
+            const rating =
+                Number(
+                    provider.rating || 0
+                ).toFixed(1);
+
+            const reviewCount =
+                Number(
+                    provider.review_count || 0
+                );
+
+            const serviceIcon =
+                getServiceIcon(
+                    provider.service
+                );
+
+            const photo =
+                getFreshPhotoUrl(
+                    provider.photo
+                );
+
+            let providerAvatar = "";
+
+
+            if (photo) {
+
+                providerAvatar = `
+
+                    <img
+                        src="${escapeHtml(photo)}"
+                        alt="${escapeHtml(provider.name)}"
+                        class="provider-photo-img"
+
+                        onload="
+                            this.style.display='block';
+                            this.nextElementSibling.style.display='none';
+                        "
+
+                        onerror="
+                            this.style.display='none';
+                            this.nextElementSibling.style.display='flex';
+                        ">
+
+                    <div
+                        class="provider-avatar-fallback"
+                        style="display:none;">
+
+                        ${serviceIcon}
+
+                    </div>
+
+                `;
+
+            } else {
+
+                providerAvatar = `
+
+                    <div
+                        class="provider-avatar-fallback">
+
+                        ${serviceIcon}
+
+                    </div>
+
+                `;
+            }
+
+
+            const verifiedBadge =
+                provider.verified
+                    ? `
+
+                        <span
+                            class="verified-badge"
+                            title="Verified Provider">
+
+                            ✓ Verified
+
+                        </span>
+
+                      `
+                    : "";
+
+
+            card.innerHTML = `
+
+                <div class="provider-card-top">
+
+                    <div class="provider-avatar photo-avatar">
+
+                        ${providerAvatar}
+
+                    </div>
+
+
+                    <div class="provider-rating">
+
+                        <span class="rating-star">
+                            ★
+                        </span>
+
+                        <strong>
+                            ${rating}
+                        </strong>
+
+                        <span>
+                            (${reviewCount})
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <div class="provider-main">
+
+                    <div class="provider-title-row">
+
+                        <h3>
+                            ${escapeHtml(
+                                provider.name
+                            )}
+                        </h3>
+
+                        ${verifiedBadge}
+
+                    </div>
+
+
+                    <span class="service-badge">
+
+                        ${escapeHtml(
+                            provider.service
+                        )}
+
+                    </span>
+
+
+                    <p class="provider-description">
+
+                        Reliable local
+                        ${escapeHtml(
+                            provider.service
+                        )}
+                        service provider
+
+                    </p>
+
+
+                    <div class="provider-details">
+
+                        <div class="detail-item">
+
+                            <span class="detail-icon">
+                                📍
+                            </span>
+
+                            <div>
+
+                                <small>
+                                    Location
+                                </small>
+
+                                <strong>
+                                    ${escapeHtml(
+                                        provider.location
+                                    )}
+                                </strong>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="detail-item">
+
+                            <span class="detail-icon">
+                                💰
+                            </span>
+
+                            <div>
+
+                                <small>
+                                    Starting Price
+                                </small>
+
+                                <strong>
+                                    ₹${escapeHtml(
+                                        provider.price
+                                    )}
+                                </strong>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="detail-item">
+
+                            <span class="detail-icon">
+                                📞
+                            </span>
+
+                            <div>
+
+                                <small>
+                                    Contact
+                                </small>
+
+                                <strong>
+                                    ${escapeHtml(
+                                        provider.phone
+                                    )}
+                                </strong>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="provider-card-bottom">
+
+                    <div class="review-info">
+
+                        ${
+                            reviewCount > 0
+                                ? `⭐ ${rating} rating`
+                                : `⭐ New provider`
+                        }
+
+                    </div>
+
+
+                    <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;">
+
+                        <button
+                            class="book-provider-btn"
+                            onclick="openProviderProfile(${provider.id})">
+
+                            👤 View Profile
+
+                        </button>
+
+
+                        <button
+                            class="book-provider-btn"
+                            onclick="openBooking(
+                                ${provider.id},
+                                '${escapeJs(provider.name)}',
+                                '${escapeJs(provider.email)}',
+                                '${escapeJs(provider.service)}'
+                            )">
+
+                            Book Now
+
+                            <span>
+                                →
+                            </span>
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+            `;
+
+            container.appendChild(card);
+
+        }
+    );
+}
+
+
+/* =========================================================
+   FILTER
+========================================================= */
+
+function filterProviders() {
+
+    const search =
+        document.getElementById(
+            "providerSearch"
+        ).value;
+
+    const service =
+        document.getElementById(
+            "serviceFilter"
+        ).value;
+
+    renderProviders(
+        service,
+        search
+    );
+}
+
+
+/* =========================================================
+   PUBLIC PROVIDER PROFILE
+========================================================= */
+
+async function openProviderProfile(providerId) {
+
+    const provider =
+        allProviders.find(
+            p =>
+                Number(p.id) ===
+                Number(providerId)
+        );
+
+    if (!provider) {
+
+        alert(
+            "Provider details not found."
+        );
+
+        return;
+    }
+
+
+    document.getElementById(
+        "homePage"
+    ).style.display = "none";
+
+    document.getElementById(
+        "bookingPage"
+    ).style.display = "none";
+
+    document.getElementById(
+        "providerViewPage"
+    ).style.display = "block";
+
+    document.getElementById(
+        "myBookingsPage"
+    ).style.display = "none";
+
+    document.getElementById(
+        "providerDashboard"
+    ).style.display = "none";
+
+
+    const container =
+        document.getElementById(
+            "providerViewContent"
+        );
+
+
+    container.innerHTML = `
+
+        <div class="loading-box">
+            Loading provider profile...
+        </div>
+
+    `;
+
+
+    let reviews = [];
+
+    try {
+
+        const response =
+            await fetch(
+                API_BASE +
+                "/api/reviews/provider/" +
+                encodeURIComponent(
+                    provider.email
+                ),
+                {
+                    cache: "no-store"
+                }
+            );
+
+        const result =
+            await response.json();
+
+        reviews =
+            Array.isArray(result)
+                ? result
+                : (
+                    Array.isArray(result.reviews)
+                        ? result.reviews
+                        : []
+                );
+
+    } catch (error) {
+
+        reviews = [];
+    }
+
+
+    const photo =
+        getFreshPhotoUrl(
+            provider.photo
+        );
+
+
+    let photoHTML = "";
+
+
+    if (photo) {
+
+        photoHTML = `
+
+            <img
+                src="${escapeHtml(photo)}"
+                alt="${escapeHtml(provider.name)}"
+
+                onerror="
+                    this.style.display='none';
+                    this.nextElementSibling.style.display='flex';
+                "
+
+            >
+
+            <div
+                class="provider-view-photo-fallback"
+                style="display:none;">
+
+                ${getServiceIcon(provider.service)}
+
+            </div>
+
+        `;
+
+    } else {
+
+        photoHTML = `
+
+            <div
+                class="provider-view-photo-fallback">
+
+                ${getServiceIcon(provider.service)}
+
+            </div>
+
+        `;
+    }
+
+
+    const rating =
+        Number(
+            provider.rating || 0
+        ).toFixed(1);
+
+
+    const reviewCount =
+        Number(
+            provider.review_count || reviews.length || 0
+        );
+
+
+    const verified =
+        Number(
+            provider.verified || 0
+        ) === 1 ||
+        provider.verified === true;
+
+
+    const verifiedBadge =
+        verified
+            ? `
+
+                <span class="verified-badge">
+
+                    ✓ Verified Provider
+
+                </span>
+
+              `
+            : "";
+
+
+    let reviewsHTML = "";
+
+
+    if (
+        reviews.length === 0
+    ) {
+
+        reviewsHTML = `
+
+            <div class="empty-dashboard">
+
+                <div>
+                    ⭐
+                </div>
+
+                <h3>
+                    No reviews yet
+                </h3>
+
+                <p>
+                    Customer reviews will appear here.
+                </p>
+
+            </div>
+
+        `;
+
+    } else {
+
+        reviews.forEach(
+            review => {
+
+                const reviewRating =
+                    Number(
+                        review.rating || 0
+                    );
+
+                const stars =
+                    "★".repeat(
+                        reviewRating
+                    ) +
+                    "☆".repeat(
+                        5 - reviewRating
+                    );
+
+
+                reviewsHTML += `
+
+                    <div class="public-review-card">
+
+                        <div class="public-review-top">
+
+                            <div>
+
+                                <div class="public-review-name">
+
+                                    ${escapeHtml(
+                                        review.customer_name ||
+                                        "Customer"
+                                    )}
+
+                                </div>
+
+
+                                <div class="public-review-date">
+
+                                    ${escapeHtml(
+                                        review.created_at ||
+                                        ""
+                                    )}
+
+                                </div>
+
+                            </div>
+
+
+                            <div class="public-review-stars">
+
+                                ${stars}
+
+                            </div>
+
+                        </div>
+
+
+                        <p class="public-review-text">
+
+                            ${escapeHtml(
+                                review.review
+                            )}
+
+                        </p>
+
+                    </div>
+
+                `;
+            }
+        );
+    }
+
+
+    container.innerHTML = `
+
+        <div class="provider-view-card">
+
+            <div class="provider-view-top">
+
+                <div class="provider-view-photo">
+
+                    ${photoHTML}
+
+                </div>
+
+
+                <div class="provider-view-main">
+
+                    <div class="provider-view-title">
+
+                        <h2>
+
+                            ${escapeHtml(
+                                provider.name
+                            )}
+
+                        </h2>
+
+                        ${verifiedBadge}
+
+                    </div>
+
+
+                    <span class="provider-view-service">
+
+                        ${escapeHtml(
+                            provider.service
+                        )}
+
+                    </span>
+
+
+                    <div class="provider-view-rating">
+
+                        ⭐
+
+                        <strong>
+                            ${rating} / 5
+                        </strong>
+
+                        <span>
+                            (${reviewCount} reviews)
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="provider-view-details">
+
+                <div class="provider-view-detail">
+
+                    <span>
+                        📍 Location
+                    </span>
+
+                    <strong>
+
+                        ${escapeHtml(
+                            provider.location ||
+                            "Nagercoil"
+                        )}
+
+                    </strong>
+
+                </div>
+
+
+                <div class="provider-view-detail">
+
+                    <span>
+                        💰 Starting Price
+                    </span>
+
+                    <strong>
+
+                        ₹${escapeHtml(
+                            provider.price
+                        )}
+
+                    </strong>
+
+                </div>
+
+
+                <div class="provider-view-detail">
+
+                    <span>
+                        📞 Contact
+                    </span>
+
+                    <strong>
+
+                        ${escapeHtml(
+                            provider.phone
+                        )}
+
+                    </strong>
+
+                </div>
+
+
+                <div class="provider-view-detail">
+
+                    <span>
+                        🔧 Service
+                    </span>
+
+                    <strong>
+
+                        ${escapeHtml(
+                            provider.service
+                        )}
+
+                    </strong>
+
+                </div>
+
+
+                <div class="provider-view-detail">
+
+                    <span>
+                        📧 Email
+                    </span>
+
+                    <strong>
+
+                        ${escapeHtml(
+                            provider.email
+                        )}
+
+                    </strong>
+
+                </div>
+
+
+                <div class="provider-view-detail">
+
+                    <span>
+                        ⭐ Rating
+                    </span>
+
+                    <strong>
+
+                        ${rating} / 5
+
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+            <div class="provider-view-actions">
+
+                <button
+                    class="book-provider-btn"
+                    onclick="openBooking(
+                        ${provider.id},
+                        '${escapeJs(provider.name)}',
+                        '${escapeJs(provider.email)}',
+                        '${escapeJs(provider.service)}'
+                    )">
+
+                    📅 Book Now →
+
+                </button>
+
+
+                <button
+                    class="back-btn"
+                    onclick="showHome()">
+
+                    ← Back
+
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <div class="provider-reviews-section">
+
+            <h3>
+                ⭐ Customer Reviews
+            </h3>
+
+            <p>
+                See what customers say about this provider
+            </p>
+
+
+            <div>
+
+                ${reviewsHTML}
+
+            </div>
+
+        </div>
+
+    `;
+
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+}
+
+
+/* =========================================================
+   OPEN BOOKING
+========================================================= */
+
+function openBooking(
+    providerId,
+    providerName,
+    providerEmail,
+    service
+) {
+
+    if (!currentCustomer) {
+
+        alert(
+            "Please login as customer first."
+        );
+
+        return;
+    }
+
+    document.getElementById(
+        "homePage"
+    ).style.display = "none";
+
+    document.getElementById(
+        "providerViewPage"
+    ).style.display = "none";
+
+    document.getElementById(
+        "bookingPage"
+    ).style.display = "block";
+
+    document.getElementById(
+        "myBookingsPage"
+    ).style.display = "none";
+
+    document.getElementById(
+        "providerDashboard"
+    ).style.display = "none";
+
+    document.getElementById(
+        "bookingProviderName"
+    ).textContent =
+        providerName;
+
+    document.getElementById(
+        "bookingProviderId"
+    ).value =
+        providerId;
+
+    document.getElementById(
+        "bookingProviderEmail"
+    ).value =
+        providerEmail;
+
+    document.getElementById(
+        "bookingService"
+    ).value =
+        service;
+
+    document.getElementById(
+        "bookingCustomerName"
+    ).value =
+        currentCustomer.name || "";
+
+    document.getElementById(
+        "bookingPhone"
+    ).value =
+        currentCustomer.phone || "";
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+}
+
+
+/* =========================================================
+   SUBMIT BOOKING
+========================================================= */
+
+async function submitBooking(event) {
+
+    event.preventDefault();
+
+    const provider_id =
+        document.getElementById(
+            "bookingProviderId"
+        ).value;
+
+    const provider_email =
+        document.getElementById(
+            "bookingProviderEmail"
+        ).value;
+
+    const service =
+        document.getElementById(
+            "bookingService"
+        ).value;
+
+    const customer_name =
+        document.getElementById(
+            "bookingCustomerName"
+        ).value.trim();
+
+    const phone =
+        document.getElementById(
+            "bookingPhone"
+        ).value.trim();
+
+    const address =
+        document.getElementById(
+            "bookingAddress"
+        ).value.trim();
+
+    const date =
+        document.getElementById(
+            "bookingDate"
+        ).value;
+
+    const time =
+        document.getElementById(
+            "bookingTime"
+        ).value;
+
+    const problem =
+        document.getElementById(
+            "bookingProblem"
+        ).value.trim();
+
+
+    if (
+        !customer_name ||
+        !phone ||
+        !address ||
+        !date ||
+        !time ||
+        !problem
+    ) {
+
+        alert(
+            "Please fill all booking details."
+        );
+
+        return;
+    }
+
+
+    try {
+
+        const response =
+            await fetch(
+                API_BASE + "/api/bookings",
+                {
+                    method: "POST",
+
+                    headers: {
+                        "Content-Type":
+                            "application/json"
+                    },
+
+                    body:
+                        JSON.stringify({
+                            provider_id,
+                            provider_email,
+                            service,
+                            customer_name,
+                            customer_email:
+                                currentCustomer.email,
+                            phone,
+                            address,
+                            date,
+                            time,
+                            problem
+                        })
+                }
+            );
+
+        const result =
+            await response.json();
+
+
+        if (
+            !response.ok ||
+            !result.success
+        ) {
+
+            alert(
+                result.message ||
+                "Booking failed."
+            );
+
+            return;
+        }
+
+
+        document.getElementById(
+            "bookingForm"
+        ).reset();
+
+        document.getElementById(
+            "bookingSuccess"
+        ).style.display =
+            "flex";
+
+    } catch (error) {
+
+        alert(
+            "Server error. Please try again."
+        );
+
+    }
+}
+
+
+/* =========================================================
+   MY BOOKINGS
+========================================================= */
+
+async function showMyBookings() {
+
+    if (!currentCustomer) {
+
+        alert(
+            "Please login first."
+        );
+
+        return;
+    }
+
+
+    document.getElementById(
+        "homePage"
+    ).style.display = "none";
+
+    document.getElementById(
+        "bookingPage"
+    ).style.display = "none";
+
+    document.getElementById(
+        "providerViewPage"
+    ).style.display = "none";
+
+    document.getElementById(
+        "myBookingsPage"
+    ).style.display = "block";
+
+    document.getElementById(
+        "providerDashboard"
+    ).style.display = "none";
+
+    document.getElementById(
+        "bookingSuccess"
+    ).style.display = "none";
+
+
+    const container =
+        document.getElementById(
+            "myBookingsContainer"
+        );
+
+
+    container.innerHTML = `
+
+        <div class="loading-box">
+            Loading bookings...
+        </div>
+
+    `;
+
+
+    try {
+
+        const response =
+            await fetch(
+                API_BASE +
+                "/api/bookings/customer/" +
+                encodeURIComponent(
+                    currentCustomer.email
+                )
+            );
+
+
+        const bookings =
+            await response.json();
+
+
+        container.innerHTML = "";
+
+
+        if (
+            !bookings ||
+            bookings.length === 0
+        ) {
+
+            container.innerHTML = `
+
+                <div class="empty-state">
+
+                    <div>
+                        📋
+                    </div>
+
+                    <h3>
+                        No bookings yet
+                    </h3>
+
+                    <p>
+                        Book a service provider
+                        to see your bookings here.
+                    </p>
+
+                    <button onclick="showHome()">
+                        Find a Service
+                    </button>
+
+                </div>
+
+            `;
+
+            return;
+        }
+
+
+        bookings.forEach(
+            booking => {
+
+                const status =
+                    normalizeStatus(
+                        booking.status
+                    );
+
+                const statusClass =
+                    status.toLowerCase();
+
+                const card =
+                    document.createElement(
+                        "div"
+                    );
+
+                card.className =
+                    "booking-card-user";
+
+
+                let reviewButton = "";
+
+
+                if (
+                    status === "Accepted" &&
+                    !booking.reviewed
+                ) {
+
+                    reviewButton = `
+
+                        <button
+                            class="review-btn"
+                            onclick="openReviewModal(
+                                ${booking.id},
+                                '${escapeJs(
+                                    booking.provider_name
+                                )}'
+                            )">
+
+                            ⭐ Rate Service
+
+                        </button>
+
+                    `;
+                }
+
+
+                card.innerHTML = `
+
+                    <div class="booking-user-header">
+
+                        <div class="booking-service-title">
+
+                            <div class="mini-service-icon">
+
+                                ${getServiceIcon(
+                                    booking.service
+                                )}
+
+                            </div>
+
+
+                            <div>
+
+                                <h3>
+
+                                    ${escapeHtml(
+                                        booking.service
+                                    )}
+
+                                </h3>
+
+
+                                <p>
+
+                                    Provider:
+
+                                    <strong>
+
+                                        ${escapeHtml(
+                                            booking.provider_name
+                                        )}
+
+                                    </strong>
+
+                                </p>
+
+                            </div>
+
+                        </div>
+
+
+                        <span
+                            class="status ${statusClass}">
+
+                            ${status}
+
+                        </span>
+
+                    </div>
+
+
+                    <div class="booking-details-grid">
+
+                        <div>
+
+                            <span>
+                                📅 Date
+                            </span>
+
+                            <strong>
+                                ${escapeHtml(
+                                    booking.date
+                                )}
+                            </strong>
+
+                        </div>
+
+
+                        <div>
+
+                            <span>
+                                🕐 Time
+                            </span>
+
+                            <strong>
+                                ${escapeHtml(
+                                    booking.time
+                                )}
+                            </strong>
+
+                        </div>
+
+
+                        <div>
+
+                            <span>
+                                📞 Phone
+                            </span>
+
+                            <strong>
+                                ${escapeHtml(
+                                    booking.phone
+                                )}
+                            </strong>
+
+                        </div>
+
+
+                        <div>
+
+                            <span>
+                                🆔 Booking ID
+                            </span>
+
+                            <strong>
+                                ${booking.id}
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="booking-info-line">
+
+                        <span>
+                            📝 Problem
+                        </span>
+
+                        <p>
+                            ${escapeHtml(
+                                booking.problem
+                            )}
+                        </p>
+
+                    </div>
+
+
+                    <div class="booking-info-line">
+
+                        <span>
+                            📍 Address
+                        </span>
+
+                        <p>
+                            ${escapeHtml(
+                                booking.address
+                            )}
+                        </p>
+
+                    </div>
+
+
+                    ${
+                        booking.reviewed
+                            ? `
+
+                                <div class="reviewed-message">
+
+                                    ⭐ You already reviewed this service
+
+                                </div>
+
+                              `
+                            : ""
+                    }
+
+
+                    ${
+                        reviewButton
+                            ? `
+
+                                <div class="booking-actions">
+
+                                    ${reviewButton}
+
+                                </div>
+
+                              `
+                            : ""
+                    }
+
+                `;
+
+                container.appendChild(card);
+
+            }
+        );
+
+    } catch (error) {
+
+        container.innerHTML = `
+
+            <div class="error-box">
+
+                Unable to load bookings.
+
+            </div>
+
+        `;
+    }
+}
+
+
+/* =========================================================
+   REVIEW
+========================================================= */
+
+function openReviewModal(
+    bookingId,
+    providerName
+) {
+
+    selectedRating = 0;
+
+    document.getElementById(
+        "reviewBookingId"
+    ).value =
+        bookingId;
+
+    document.getElementById(
+        "reviewProviderName"
+    ).textContent =
+        providerName;
+
+    document.getElementById(
+        "reviewText"
+    ).value =
+        "";
+
+    updateStars();
+
+    document.getElementById(
+        "reviewModal"
+    ).style.display =
+        "flex";
+}
+
+
+function closeReviewModal() {
+
+    document.getElementById(
+        "reviewModal"
+    ).style.display =
+        "none";
+}
+
+
+function setRating(rating) {
+
+    selectedRating =
+        rating;
+
+    updateStars();
+}
+
+
+function updateStars() {
+
+    const stars =
+        document.querySelectorAll(
+            ".star-rating span"
+        );
+
+    stars.forEach(
+        (
+            star,
+            index
+        ) => {
+
+            if (
+                index < selectedRating
+            ) {
+
+                star.classList.add(
+                    "active"
+                );
+
+            } else {
+
+                star.classList.remove(
+                    "active"
+                );
+
+            }
+        }
+    );
+}
+
+
+async function submitReview() {
+
+    const bookingId =
+        document.getElementById(
+            "reviewBookingId"
+        ).value;
+
+    const reviewText =
+        document.getElementById(
+            "reviewText"
+        ).value.trim();
+
+
+    if (
+        selectedRating === 0
+    ) {
+
+        alert(
+            "Please select a rating."
+        );
+
+        return;
+    }
+
+
+    if (!reviewText) {
+
+        alert(
+            "Please write a review."
+        );
+
+        return;
+    }
+
+
+    try {
+
+        const response =
+            await fetch(
+                API_BASE + "/api/reviews",
+                {
+                    method: "POST",
+
+                    headers: {
+                        "Content-Type":
+                            "application/json"
+                    },
+
+                    body:
+                        JSON.stringify({
+                            booking_id:
+                                bookingId,
+
+                            customer_email:
+                                currentCustomer.email,
+
+                            rating:
+                                selectedRating,
+
+                            review:
+                                reviewText
+                        })
+                }
+            );
+
+
+        const result =
+            await response.json();
+
+
+        if (
+            !response.ok ||
+            !result.success
+        ) {
+
+            alert(
+                result.message ||
+                "Review submission failed."
+            );
+
+            return;
+        }
+
+
+        alert(
+            "Review submitted successfully!"
+        );
+
+        closeReviewModal();
+
+        showMyBookings();
+
+    } catch (error) {
+
+        alert(
+            "Server error. Please try again."
+        );
+    }
+}
+
+
+/* =========================================================
+   PROVIDER DASHBOARD
+========================================================= */
+
+async function showProviderDashboard() {
+
+    if (!currentProvider) {
+
+        alert(
+            "Provider login required."
+        );
+
+        return;
+    }
+
+
+    document.getElementById(
+        "homePage"
+    ).style.display = "none";
+
+    document.getElementById(
+        "bookingPage"
+    ).style.display = "none";
+
+    document.getElementById(
+        "providerViewPage"
+    ).style.display = "none";
+
+    document.getElementById(
+        "myBookingsPage"
+    ).style.display = "none";
+
+    document.getElementById(
+        "providerDashboard"
+    ).style.display = "block";
+
+
+    await loadProviderProfile();
+
+    await loadProviderBookings();
+
+    await loadProviderReviews();
+
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+}
+
+
+/* =========================================================
+   LOAD PROVIDER PROFILE
+========================================================= */
+
+async function loadProviderProfile() {
+
+    try {
+
+        const response =
+            await fetch(
+                API_BASE +
+                "/api/provider/profile/" +
+                encodeURIComponent(
+                    currentProvider.email
+                ),
+                {
+                    cache: "no-store"
+                }
+            );
+
+
+        if (!response.ok) {
+
+            renderProviderProfile();
+
+            return;
+        }
+
+
+        const profile =
+            await response.json();
+
+
+        if (profile) {
+
+            currentProvider = {
+
+                ...currentProvider,
+                ...profile
+
+            };
+
+
+            if (
+                currentProvider.photo
+            ) {
+
+                currentProvider.photo =
+                    getPhotoUrl(
+                        currentProvider.photo
+                    );
+
+            }
+
+
+            localStorage.setItem(
+                "currentProvider",
+                JSON.stringify(
+                    currentProvider
+                )
+            );
+        }
+
+
+        renderProviderProfile();
+
+    } catch (error) {
+
+        console.error(
+            "Profile load error:",
+            error
+        );
+
+        renderProviderProfile();
+    }
+}
+
+
+/* =========================================================
+   RENDER PROVIDER PROFILE
+========================================================= */
+
+function renderProviderProfile() {
+
+    const profile =
+        document.getElementById(
+            "providerProfile"
+        );
+
+
+    if (!profile) {
+        return;
+    }
+
+
+    const photo =
+        getFreshPhotoUrl(
+            currentProvider.photo
+        );
+
+
+    const verified =
+        Number(
+            currentProvider.verified || 0
+        ) === 1 ||
+        currentProvider.verified === true;
+
+
+    let avatarHTML = "";
+
+
+    if (photo) {
+
+        avatarHTML = `
+
+            <img
+                src="${escapeHtml(photo)}"
+                alt="Provider Photo"
+                class="provider-profile-photo"
+
+                onload="
+                    this.style.display='block';
+                    this.nextElementSibling.style.display='none';
+                "
+
+                onerror="
+                    this.style.display='none';
+                    this.nextElementSibling.style.display='flex';
+                "
+            >
+
+            <div
+                class="provider-profile-avatar-fallback"
+                style="display:none;">
+
+                👨‍🔧
+
+            </div>
+
+        `;
+
+    } else {
+
+        avatarHTML = `
+
+            <div
+                class="provider-profile-avatar-fallback">
+
+                👨‍🔧
+
+            </div>
+
+        `;
+    }
+
+
+    const verifiedBadge =
+        verified
+            ? `
+
+                <span
+                    class="verified-badge profile-verified">
+
+                    ✓ Verified Provider
+
+                </span>
+
+              `
+            : "";
+
+
+    profile.innerHTML = `
+
+        <div
+            class="profile-avatar photo-profile-avatar">
+
+            ${avatarHTML}
+
+        </div>
+
+
+        <div class="profile-info">
+
+            <div class="profile-title-row">
+
+                <h3>
+
+                    ${escapeHtml(
+                        currentProvider.name
+                    )}
+
+                </h3>
+
+
+                ${verifiedBadge}
+
+
+                <span class="provider-status">
+
+                    ● Active
+
+                </span>
+
+            </div>
+
+
+            <p>
+
+                📧 ${escapeHtml(
+                    currentProvider.email
+                )}
+
+            </p>
+
+
+            <p>
+
+                🔧 ${escapeHtml(
+                    currentProvider.service
+                )}
+
+            </p>
+
+
+            <p>
+
+                📞 ${escapeHtml(
+                    currentProvider.phone
+                )}
+
+            </p>
+
+
+            <p>
+
+                📍 ${escapeHtml(
+                    currentProvider.location ||
+                    "Nagercoil"
+                )}
+
+            </p>
+
+
+            <div class="provider-photo-upload">
+
+                <h4>
+                    📸 Provider Profile Photo
+                </h4>
+
+
+                <p>
+                    Upload your business or service photo
+                </p>
+
+
+                <input
+                    type="file"
+                    id="providerPhotoInput"
+
+                    accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp"
+
+                    style="display:none;"
+
+                    onchange="uploadProviderPhoto(this)"
+                >
+
+
+                <button
+                    type="button"
+                    class="book-provider-btn"
+
+                    onclick="
+                        document
+                        .getElementById('providerPhotoInput')
+                        .click()
+                    ">
+
+                    📤 Upload Photo
+
+                </button>
+
+
+                <span
+                    id="photoUploadStatus">
+                </span>
+
+            </div>
+
+        </div>
+
+    `;
+}
+
+
+/* =========================================================
+   UPLOAD PROVIDER PHOTO
+========================================================= */
+
+async function uploadProviderPhoto(input) {
+
+    if (!input) {
+
+        alert(
+            "Photo input not found."
+        );
+
+        return;
+    }
+
+
+    const file =
+        input.files &&
+        input.files[0];
+
+
+    if (!file) {
+        return;
+    }
+
+
+    if (
+        !currentProvider ||
+        !currentProvider.email
+    ) {
+
+        alert(
+            "Provider login session not found. Please login again."
+        );
+
+        return;
+    }
+
+
+    const allowedTypes = [
+        "image/jpeg",
+        "image/png",
+        "image/webp"
+    ];
+
+
+    if (
+        !allowedTypes.includes(
+            file.type
+        )
+    ) {
+
+        alert(
+            "Please select JPG, JPEG, PNG or WEBP photo."
+        );
+
+        input.value = "";
+
+        return;
+    }
+
+
+    if (
+        file.size >
+        5 * 1024 * 1024
+    ) {
+
+        alert(
+            "Photo size must be below 5 MB."
+        );
+
+        input.value = "";
+
+        return;
+    }
+
+
+    const status =
+        document.getElementById(
+            "photoUploadStatus"
+        );
+
+
+    if (status) {
+
+        status.textContent =
+            "Uploading...";
+
+    }
+
+
+    const formData =
+        new FormData();
+
+
+    formData.append(
+        "email",
+        currentProvider.email
+    );
+
+    formData.append(
+        "photo",
+        file
+    );
+
+
+    try {
+
+        const response =
+            await fetch(
+                API_BASE +
+                "/api/provider/photo",
+                {
+                    method: "POST",
+                    body: formData
+                }
+            );
+
+
+        const result =
+            await response.json();
+
+
+        console.log(
+            "PHOTO UPLOAD RESPONSE:",
+            result
+        );
+
+
+        if (
+            !response.ok ||
+            !result.success
+        ) {
+
+            alert(
+                result.message ||
+                "Photo upload failed."
+            );
+
+            if (status) {
+                status.textContent = "";
+            }
+
+            return;
+        }
+
+
+        let uploadedPhoto =
+            result.photo ||
+            result.photo_url ||
+            result.url ||
+            "";
+
+
+        if (!uploadedPhoto) {
+
+            alert(
+                "Photo uploaded, but server did not return photo URL."
+            );
+
+            if (status) {
+                status.textContent = "";
+            }
+
+            return;
+        }
+
+
+        uploadedPhoto =
+            getPhotoUrl(
+                uploadedPhoto
+            );
+
+
+        currentProvider.photo =
+            uploadedPhoto;
+
+
+        localStorage.setItem(
+            "currentProvider",
+            JSON.stringify(
+                currentProvider
+            )
+        );
+
+
+        if (status) {
+
+            status.textContent =
+                "✓ Photo uploaded successfully";
+
+        }
+
+
+        renderProviderProfile();
+
+        await loadProviderProfile();
+
+        renderProviderProfile();
+
+
+        alert(
+            "Provider photo uploaded successfully!"
+        );
+
+
+        const newInput =
+            document.getElementById(
+                "providerPhotoInput"
+            );
+
+        if (newInput) {
+            newInput.value = "";
+        }
+
+
+    } catch (error) {
+
+        console.error(
+            "Photo upload error:",
+            error
+        );
+
+        alert(
+            "Server error while uploading photo."
+        );
+
+        if (status) {
+            status.textContent = "";
+        }
+    }
+}
+
+
+/* =========================================================
+   LOAD PROVIDER BOOKINGS
+========================================================= */
+
+async function loadProviderBookings() {
+
+    try {
+
+        const response =
+            await fetch(
+                API_BASE +
+                "/api/bookings/provider/" +
+                encodeURIComponent(
+                    currentProvider.email
+                )
+            );
+
+
+        const bookings =
+            await response.json();
+
+
+        const total =
+            bookings.length;
+
+
+        const pending =
+            bookings.filter(
+                b =>
+                    normalizeStatus(
+                        b.status
+                    ) === "Pending"
+            ).length;
+
+
+        const accepted =
+            bookings.filter(
+                b =>
+                    normalizeStatus(
+                        b.status
+                    ) === "Accepted"
+            ).length;
+
+
+        const rejected =
+            bookings.filter(
+                b =>
+                    normalizeStatus(
+                        b.status
+                    ) === "Rejected"
+            ).length;
+
+
+        document.getElementById(
+            "totalBookings"
+        ).textContent =
+            total;
+
+
+        document.getElementById(
+            "pendingBookings"
+        ).textContent =
+            pending;
+
+
+        document.getElementById(
+            "acceptedBookings"
+        ).textContent =
+            accepted;
+
+
+        document.getElementById(
+            "rejectedBookings"
+        ).textContent =
+            rejected;
+
+
+        const container =
+            document.getElementById(
+                "providerBookings"
+            );
+
+
+        container.innerHTML = "";
+
+
+        if (
+            bookings.length === 0
+        ) {
+
+            container.innerHTML = `
+
+                <div class="empty-dashboard">
+
+                    <div>
+                        📅
+                    </div>
+
+                    <h3>
+                        No customer bookings
+                    </h3>
+
+                    <p>
+                        New booking requests
+                        will appear here.
+                    </p>
+
+                </div>
+
+            `;
+
+            return;
+        }
+
+
+        bookings.forEach(
+            booking => {
+
+                const status =
+                    normalizeStatus(
+                        booking.status
+                    );
+
+                const statusClass =
+                    status.toLowerCase();
+
+                const card =
+                    document.createElement(
+                        "div"
+                    );
+
+                card.className =
+                    "provider-booking-card";
+
+
+                let actions = "";
+
+
+                if (
+                    status === "Pending"
+                ) {
+
+                    actions = `
+
+                        <div
+                            class="booking-action-buttons">
+
+                            <button
+                                class="accept-btn"
+                                onclick="updateBookingStatus(
+                                    ${booking.id},
+                                    'Accepted'
+                                )">
+
+                                ✓ Accept
+
+                            </button>
+
+
+                            <button
+                                class="reject-btn"
+                                onclick="updateBookingStatus(
+                                    ${booking.id},
+                                    'Rejected'
+                                )">
+
+                                ✕ Reject
+
+                            </button>
+
+                        </div>
+
+                    `;
+                }
+
+
+                card.innerHTML = `
+
+                    <div
+                        class="provider-booking-header">
+
+                        <div>
+
+                            <span
+                                class="booking-service-label">
+
+                                ${escapeHtml(
+                                    booking.service
+                                )}
+
+                            </span>
+
+
+                            <h3>
+
+                                ${escapeHtml(
+                                    booking.customer_name
+                                )}
+
+                            </h3>
+
+                        </div>
+
+
+                        <span
+                            class="status ${statusClass}">
+
+                            ${status}
+
+                        </span>
+
+                    </div>
+
+
+                    <div class="customer-info-grid">
+
+                        <div>
+
+                            <span>
+                                📞 Phone
+                            </span>
+
+                            <strong>
+
+                                ${escapeHtml(
+                                    booking.phone
+                                )}
+
+                            </strong>
+
+                        </div>
+
+
+                        <div>
+
+                            <span>
+                                📅 Date
+                            </span>
+
+                            <strong>
+
+                                ${escapeHtml(
+                                    booking.date
+                                )}
+
+                            </strong>
+
+                        </div>
+
+
+                        <div>
+
+                            <span>
+                                🕐 Time
+                            </span>
+
+                            <strong>
+
+                                ${escapeHtml(
+                                    booking.time
+                                )}
+
+                            </strong>
+
+                        </div>
+
+
+                        <div>
+
+                            <span>
+                                🆔 Booking ID
+                            </span>
+
+                            <strong>
+
+                                ${booking.id}
+
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="customer-request">
+
+                        <div>
+
+                            <span>
+                                📝 Problem
+                            </span>
+
+                            <p>
+
+                                ${escapeHtml(
+                                    booking.problem
+                                )}
+
+                            </p>
+
+                        </div>
+
+
+                        <div>
+
+                            <span>
+                                📍 Address
+                            </span>
+
+                            <p>
+
+                                ${escapeHtml(
+                                    booking.address
+                                )}
+
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    ${actions}
+
+                `;
+
+
+                container.appendChild(
+                    card
+                );
+
+            }
+        );
+
+    } catch (error) {
+
+        document.getElementById(
+            "providerBookings"
+        ).innerHTML = `
+
+            <div class="error-box">
+
+                Unable to load provider bookings.
+
+            </div>
+
+        `;
+    }
+}
+
+
+/* =========================================================
+   UPDATE BOOKING STATUS
+========================================================= */
+
+async function updateBookingStatus(
+    bookingId,
+    status
+) {
+
+    try {
+
+        const response =
+            await fetch(
+                API_BASE +
+                "/api/bookings/status",
+                {
+                    method: "POST",
+
+                    headers: {
+                        "Content-Type":
+                            "application/json"
+                    },
+
+                    body:
+                        JSON.stringify({
+                            booking_id:
+                                bookingId,
+
+                            status:
+                                status
+                        })
+                }
+            );
+
+
+        const result =
+            await response.json();
+
+
+        if (
+            !response.ok ||
+            !result.success
+        ) {
+
+            alert(
+                result.message ||
+                "Unable to update booking."
+            );
+
+            return;
+        }
+
+
+        alert(
+            status === "Accepted"
+                ? "Booking accepted successfully!"
+                : "Booking rejected successfully!"
+        );
+
+
+        await loadProviderBookings();
+
+    } catch (error) {
+
+        alert(
+            "Server error. Please try again."
+        );
+    }
+}
+
+
+/* =========================================================
+   LOAD PROVIDER REVIEWS
+========================================================= */
+
+async function loadProviderReviews() {
+
+    try {
+
+        const response =
+            await fetch(
+                API_BASE +
+                "/api/reviews/provider/" +
+                encodeURIComponent(
+                    currentProvider.email
+                )
+            );
+
+
+        const result =
+            await response.json();
+
+
+        const reviews =
+            Array.isArray(result)
+                ? result
+                : (
+                    Array.isArray(
+                        result.reviews
+                    )
+                        ? result.reviews
+                        : []
+                );
+
+
+        const container =
+            document.getElementById(
+                "providerReviews"
+            );
+
+
+        container.innerHTML = "";
+
+
+        if (
+            reviews.length === 0
+        ) {
+
+            document.getElementById(
+                "providerRatingSummary"
+            ).innerHTML = `
+
+                <strong>
+                    ⭐ 0.0 / 5
+                </strong>
+
+                <span>
+                    0 reviews
+                </span>
+
+            `;
+
+
+            container.innerHTML = `
+
+                <div class="empty-dashboard">
+
+                    <div>
+                        ⭐
+                    </div>
+
+                    <h3>
+                        No reviews yet
+                    </h3>
+
+                    <p>
+                        Customer reviews
+                        will appear here.
+                    </p>
+
+                </div>
+
+            `;
+
+            return;
+        }
+
+
+        let totalRating = 0;
+
+
+        reviews.forEach(
+            review => {
+
+                totalRating +=
+                    Number(
+                        review.rating || 0
+                    );
+
+
+                const card =
+                    document.createElement(
+                        "div"
+                    );
+
+
+                card.className =
+                    "review-card";
+
+
+                const rating =
+                    Number(
+                        review.rating || 0
+                    );
+
+
+                const stars =
+                    "★".repeat(rating) +
+                    "☆".repeat(
+                        5 - rating
+                    );
+
+
+                card.innerHTML = `
+
+                    <div class="review-top">
+
+                        <div class="reviewer">
+
+                            <div class="reviewer-avatar">
+
+                                ${escapeHtml(
+                                    String(
+                                        review.customer_name ||
+                                        "C"
+                                    )
+                                    .charAt(0)
+                                    .toUpperCase()
+                                )}
+
+                            </div>
+
+
+                            <div>
+
+                                <strong>
+
+                                    ${escapeHtml(
+                                        review.customer_name ||
+                                        "Customer"
+                                    )}
+
+                                </strong>
+
+
+                                <span>
+
+                                    ${escapeHtml(
+                                        review.created_at ||
+                                        ""
+                                    )}
+
+                                </span>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="review-stars">
+
+                            ${stars}
+
+                        </div>
+
+                    </div>
+
+
+                    <p class="review-text">
+
+                        "${escapeHtml(
+                            review.review
+                        )}"
+
+                    </p>
+
+                `;
+
+
+                container.appendChild(
+                    card
+                );
+
+            }
+        );
+
+
+        const average =
+            totalRating /
+            reviews.length;
+
+
+        document.getElementById(
+            "providerRatingSummary"
+        ).innerHTML = `
+
+            <strong>
+                ⭐ ${average.toFixed(1)} / 5
+            </strong>
+
+            <span>
+
+                ${reviews.length}
+
+                review${
+                    reviews.length === 1
+                        ? ""
+                        : "s"
+                }
+
+            </span>
+
+        `;
+
+    } catch (error) {
+
+        document.getElementById(
+            "providerReviews"
+        ).innerHTML = `
+
+            <div class="error-box">
+
+                Unable to load reviews.
+
+            </div>
+
+        `;
+    }
+}
+
+
+/* =========================================================
+   LOGOUT
+========================================================= */
+
+function logout() {
+
+    currentProvider = null;
+    currentCustomer = null;
+
+    localStorage.removeItem(
+        "currentProvider"
+    );
+
+    localStorage.removeItem(
+        "currentCustomer"
+    );
+
+    document.getElementById(
+        "mainApp"
+    ).style.display =
+        "none";
+
+    document.getElementById(
+        "authPage"
+    ).style.display =
+        "flex";
+
+    showCustomerLogin();
+
+    window.scrollTo({
+        top: 0
+    });
+}
+
+
+/* =========================================================
+   PAGE LOAD
+========================================================= */
+
+window.addEventListener(
+    "DOMContentLoaded",
+    function () {
+
+        if (
+            currentProvider
+        ) {
+
+            if (
+                currentProvider.photo
+            ) {
+
+                currentProvider.photo =
+                    getPhotoUrl(
+                        currentProvider.photo
+                    );
+
+            }
+
+
+            document.getElementById(
+                "authPage"
+            ).style.display =
+                "none";
+
+
+            document.getElementById(
+                "mainApp"
+            ).style.display =
+                "block";
+
+
+            showProviderDashboard();
+
+            return;
+        }
+
+
+        if (
+            currentCustomer
+        ) {
+
+            document.getElementById(
+                "authPage"
+            ).style.display =
+                "none";
+
+
+            document.getElementById(
+                "mainApp"
+            ).style.display =
+                "block";
+
+
+            showHome();
+
+            return;
+        }
+
+
+        document.getElementById(
+            "authPage"
+        ).style.display =
+            "flex";
+
+
+        document.getElementById(
+            "mainApp"
+        ).style.display =
+            "none";
+
+
+        showCustomerLogin();
+
+    }
+);
+
+</script>
+
+</body>
+</html>
